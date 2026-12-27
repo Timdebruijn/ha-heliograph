@@ -13,6 +13,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check that the tag is on main
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on main, so its CI may not have passed"
+            exit 1
+          fi
       - name: Check that the tag matches the manifest
         run: |
           version=$(jq -r .version custom_components/heliograph/manifest.json)
@@ -21,6 +29,9 @@ jobs:
             exit 1
           fi
       - name: Create the release
-        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+        run: |
+          # 0.2.0b1 is a beta: not offered to everyone as the latest version.
+          case "${GITHUB_REF_NAME#v}" in *[a-z]*) beta=--prerelease ;; *) beta= ;; esac
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes $beta
         env:
           GH_TOKEN: ${{ github.token }}
