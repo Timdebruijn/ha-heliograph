@@ -1,5 +1,6 @@
 """Heliograph: solar inverters behind a Heliograph bridge, without an MQTT broker."""
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntry
@@ -33,8 +34,15 @@ async def async_remove_config_entry_device(
     hass: HomeAssistant, entry: HeliographConfigEntry, device: DeviceEntry
 ) -> bool:
     """Allow deleting an inverter that the bridge no longer has."""
+    if entry.state is not ConfigEntryState.LOADED:
+        return True  # Nothing is known about the bridge; what it still has comes back by itself.
     coordinator = entry.runtime_data
     current = {(DOMAIN, entry.unique_id)} | {
         coordinator.device_identifier(inverter_id) for inverter_id in coordinator.data.inverters
     }
-    return not device.identifiers & current
+    if device.identifiers & current:
+        return False
+    # The platforms remember which entities they added. Without a reload an inverter that
+    # returns after this would get a device without entities.
+    hass.config_entries.async_schedule_reload(entry.entry_id)
+    return True

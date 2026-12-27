@@ -65,8 +65,9 @@ class HeliographCoordinator(DataUpdateCoordinator[BridgeData]):
             sw_version=bridge.get("firmware_version"),
             configuration_url=f"http://{self.config_entry.data[CONF_HOST]}",
         )
-        for inverter in self.data.inverters.values():
+        for position, inverter in enumerate(self.data.inverters.values()):
             identity = inverter.identity
+            identifier = self.device_identifier(inverter.id)
             # Absent fields are left out, so that a restarted bridge does not erase known ones.
             known = {
                 key: identity[source]
@@ -79,10 +80,20 @@ class HeliographCoordinator(DataUpdateCoordinator[BridgeData]):
                 )
                 if identity.get(source)
             }
+            if inverter.label:
+                known["name"] = inverter.label
+            elif model := identity.get("model"):
+                # Identical inverters share a model. Their bus address, the end of the id, tells
+                # them apart; the first one goes without, as in the MQTT discovery.
+                suffix = f" #{inverter.id.rsplit('-', 1)[-1]}" if position else ""
+                known["name"] = f"{model}{suffix}"
+            elif not registry.async_get_device_by_identifier(
+                identifier, self.config_entry.entry_id
+            ):
+                known["name"] = identity.get("manufacturer") or inverter.id
             registry.async_get_or_create(
                 config_entry_id=self.config_entry.entry_id,
-                identifiers={self.device_identifier(inverter.id)},
-                name=inverter.label or identity.get("model") or inverter.id,
+                identifiers={identifier},
                 via_device_id=hub.id,
                 **known,
             )

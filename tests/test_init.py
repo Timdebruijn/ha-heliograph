@@ -5,7 +5,7 @@ from homeassistant.helpers import device_registry as dr
 from custom_components.heliograph import async_remove_config_entry_device
 from custom_components.heliograph.const import DOMAIN
 
-from .conftest import INVERTER
+from .conftest import BASE, INVERTER
 
 BRIDGE_ID = "heliograph-a1b2c3"
 
@@ -84,18 +84,67 @@ async def test_other_bridge_on_this_address(hass, bridge, loaded):
     assert hass.states.get("sensor.shed_ac_power").state == "unavailable"
 
 
-async def test_removed_inverter_can_be_deleted(hass, bridge, loaded):
-    registry = dr.async_get(hass)
-    device = registry.async_get_device_by_identifier(
-        (DOMAIN, f"{BRIDGE_ID}_{INVERTER}"), loaded.entry_id
+def device_of(hass, entry, inverter_id=INVERTER):
+    return dr.async_get(hass).async_get_device_by_identifier(
+        (DOMAIN, f"{BRIDGE_ID}_{inverter_id}"), entry.entry_id
     )
+
+
+async def test_deleted_inverter_can_return(hass, bridge, loaded):
+    device = device_of(hass, loaded)
     assert not await async_remove_config_entry_device(hass, loaded, device)
 
+    rows = bridge.status["devices"]
     bridge.status["devices"] = []
     bridge.publish()
     await refresh(hass, loaded)
     assert hass.states.get("sensor.shed_ac_power").state == "unavailable"
     assert await async_remove_config_entry_device(hass, loaded, device)
+    dr.async_get(hass).async_remove_device(device.id)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.shed_ac_power") is None
+
+    bridge.status["devices"] = rows
+    bridge.publish()
+    await refresh(hass, loaded)
+    assert hass.states.get("sensor.shed_ac_power").state == "0"
+
+
+async def test_delete_while_bridge_is_unreachable(hass, bridge, loaded, aioclient_mock):
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(f"{BASE}/status", exc=TimeoutError())
+    await hass.config_entries.async_reload(loaded.entry_id)
+    assert loaded.state is ConfigEntryState.SETUP_RETRY
+    assert await async_remove_config_entry_device(hass, loaded, device_of(hass, loaded))
+
+
+async def test_name_survives_a_restart_at_night(hass, bridge, entry):
+    del bridge.device["label"]
+    bridge.publish()
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    assert device_of(hass, entry).name == "X1"
+
+    bridge.device["identity"] = {"manufacturer": "Acme"}
+    bridge.publish()
+    await refresh(hass, entry)
+    assert device_of(hass, entry).name == "X1"
+
+
+async def test_name_before_the_model_is_known(hass, bridge, entry):
+    del bridge.device["label"]
+    bridge.device["identity"] = {"manufacturer": "Acme"}
+    bridge.publish()
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    assert device_of(hass, entry).name == "Acme"
+
+
+async def test_identical_inverters_have_different_names(hass, bridge, entry):
+    del bridge.device["label"]
+    bridge.status["devices"].append({"id": "modbus_profile-2", "online": True})
+    bridge.publish()
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    assert device_of(hass, entry).name == "X1"
+    assert device_of(hass, entry, "modbus_profile-2").name == "X1 #2"
 
 
 async def test_unreachable_then_unload(hass, bridge, entry, aioclient_mock):
