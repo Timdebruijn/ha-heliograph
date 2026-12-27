@@ -1,6 +1,7 @@
 {
   "domain": "heliograph",
   "name": "Heliograph",
+  "categories": ["energy.solar_batteries"],
   "codeowners": ["@Timdebruijn"],
   "config_flow": true,
   "documentation": "https://github.com/Timdebruijn/ha-heliograph",
