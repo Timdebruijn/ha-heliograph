@@ -29,6 +29,8 @@ jobs:
       - run: .venv/bin/ruff format --check .
       - run: .venv/bin/pytest
 
+  # The two jobs below run a container without a fixed version, although the action itself is
+  # pinned. That is wanted: they must apply the rules of today, and they can only read.
   hassfest:
     runs-on: ubuntu-latest
     timeout-minutes: 10
