@@ -35,6 +35,185 @@
     "binary_sensor": {
       "online": {
         "name": "Inverter online"
+      },
+      "control_active_power_limit_enabled": {
+        "name": "Power limit enabled"
+      },
+      "grid_connected": {
+        "name": "Grid connection"
+      },
+      "inverter_error_words_changed": {
+        "name": "Error words changed"
+      },
+      "inverter_fault": {
+        "name": "Fault"
+      }
+    },
+    "sensor": {
+      "ac_frequency": {
+        "name": "Grid frequency"
+      },
+      "ac_phase_l1_current": {
+        "name": "AC current L1"
+      },
+      "ac_phase_l1_power": {
+        "name": "AC power L1"
+      },
+      "ac_phase_l1_voltage": {
+        "name": "AC voltage L1"
+      },
+      "ac_phase_l2_current": {
+        "name": "AC current L2"
+      },
+      "ac_phase_l2_power": {
+        "name": "AC power L2"
+      },
+      "ac_phase_l2_voltage": {
+        "name": "AC voltage L2"
+      },
+      "ac_phase_l3_current": {
+        "name": "AC current L3"
+      },
+      "ac_phase_l3_power": {
+        "name": "AC power L3"
+      },
+      "ac_phase_l3_voltage": {
+        "name": "AC voltage L3"
+      },
+      "ac_power_total": {
+        "name": "AC power"
+      },
+      "battery_charge_power": {
+        "name": "Battery charge power"
+      },
+      "battery_current": {
+        "name": "Battery current"
+      },
+      "battery_discharge_power": {
+        "name": "Battery discharge power"
+      },
+      "battery_energy_charged": {
+        "name": "Battery energy charged"
+      },
+      "battery_energy_discharged": {
+        "name": "Battery energy discharged"
+      },
+      "battery_port_1_current": {
+        "name": "Battery 1 current"
+      },
+      "battery_port_1_power": {
+        "name": "Battery 1 power"
+      },
+      "battery_port_1_soc": {
+        "name": "Battery 1 state of charge"
+      },
+      "battery_port_1_temperature": {
+        "name": "Battery 1 temperature"
+      },
+      "battery_port_1_voltage": {
+        "name": "Battery 1 voltage"
+      },
+      "battery_port_2_current": {
+        "name": "Battery 2 current"
+      },
+      "battery_port_2_power": {
+        "name": "Battery 2 power"
+      },
+      "battery_port_2_soc": {
+        "name": "Battery 2 state of charge"
+      },
+      "battery_port_2_temperature": {
+        "name": "Battery 2 temperature"
+      },
+      "battery_port_2_voltage": {
+        "name": "Battery 2 voltage"
+      },
+      "battery_power": {
+        "name": "Battery power"
+      },
+      "battery_soc": {
+        "name": "Battery state of charge"
+      },
+      "battery_temperature": {
+        "name": "Battery temperature"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "control_active_power_limit": {
+        "name": "Power limit"
+      },
+      "dc_mppt_1_current": {
+        "name": "PV1 current"
+      },
+      "dc_mppt_1_power": {
+        "name": "PV1 power"
+      },
+      "dc_mppt_1_voltage": {
+        "name": "PV1 voltage"
+      },
+      "dc_mppt_2_current": {
+        "name": "PV2 current"
+      },
+      "dc_mppt_2_power": {
+        "name": "PV2 power"
+      },
+      "dc_mppt_2_voltage": {
+        "name": "PV2 voltage"
+      },
+      "dc_mppt_3_current": {
+        "name": "PV3 current"
+      },
+      "dc_mppt_3_power": {
+        "name": "PV3 power"
+      },
+      "dc_mppt_3_voltage": {
+        "name": "PV3 voltage"
+      },
+      "dc_mppt_4_current": {
+        "name": "PV4 current"
+      },
+      "dc_mppt_4_power": {
+        "name": "PV4 power"
+      },
+      "dc_mppt_4_voltage": {
+        "name": "PV4 voltage"
+      },
+      "dc_mppt_5_current": {
+        "name": "PV5 current"
+      },
+      "dc_mppt_5_power": {
+        "name": "PV5 power"
+      },
+      "dc_mppt_5_voltage": {
+        "name": "PV5 voltage"
+      },
+      "dc_power_total": {
+        "name": "PV power"
+      },
+      "energy_today": {
+        "name": "Energy today"
+      },
+      "energy_total": {
+        "name": "Total energy"
+      },
+      "grid_export_power": {
+        "name": "Grid export power"
+      },
+      "grid_import_power": {
+        "name": "Grid import power"
+      },
+      "grid_power": {
+        "name": "Grid power"
+      },
+      "inverter_operating_hours": {
+        "name": "Operating hours"
+      },
+      "inverter_temperature": {
+        "name": "Temperature"
+      },
+      "load_power": {
+        "name": "House load"
       }
     }
   }

@@ -24,7 +24,8 @@ If the address changes later, choose **Reconfigure** in the menu of the integrat
 
 ## What you get
 
-- One device per inverter, with a sensor for each measurement it reports.
+- One device per inverter, with a sensor for each measurement it reports. Names are in English or
+  Dutch, following the language of Home Assistant.
 - *Inverter online*, which is normally off at night. The measurements are then unavailable, not 0.
 
 ## Development

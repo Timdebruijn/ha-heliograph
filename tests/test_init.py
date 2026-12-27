@@ -26,10 +26,13 @@ async def test_entities(hass, loaded):
     power = hass.states.get("sensor.shed_ac_power")
     assert power.state == "0"
     assert power.attributes["device_class"] == "power"
-    assert hass.states.get("sensor.shed_energy_total").attributes["state_class"] == (
+    assert hass.states.get("sensor.shed_total_energy").attributes["state_class"] == (
         "total_increasing"
     )
-    assert hass.states.get("sensor.shed_battery_soc").attributes["device_class"] == "battery"
+    assert (
+        hass.states.get("sensor.shed_battery_state_of_charge").attributes["device_class"]
+        == "battery"
+    )
     assert "device_class" not in hass.states.get("sensor.shed_power_limit").attributes
     fault = hass.states.get("binary_sensor.shed_fault")
     assert (fault.state, fault.attributes["device_class"]) == ("off", "problem")
