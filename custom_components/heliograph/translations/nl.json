@@ -35,6 +35,185 @@
     "binary_sensor": {
       "online": {
         "name": "Omvormer online"
+      },
+      "control_active_power_limit_enabled": {
+        "name": "Vermogenslimiet actief"
+      },
+      "grid_connected": {
+        "name": "Netverbinding"
+      },
+      "inverter_error_words_changed": {
+        "name": "Foutcodes gewijzigd"
+      },
+      "inverter_fault": {
+        "name": "Storing"
+      }
+    },
+    "sensor": {
+      "ac_frequency": {
+        "name": "Netfrequentie"
+      },
+      "ac_phase_l1_current": {
+        "name": "AC-stroom L1"
+      },
+      "ac_phase_l1_power": {
+        "name": "AC-vermogen L1"
+      },
+      "ac_phase_l1_voltage": {
+        "name": "AC-spanning L1"
+      },
+      "ac_phase_l2_current": {
+        "name": "AC-stroom L2"
+      },
+      "ac_phase_l2_power": {
+        "name": "AC-vermogen L2"
+      },
+      "ac_phase_l2_voltage": {
+        "name": "AC-spanning L2"
+      },
+      "ac_phase_l3_current": {
+        "name": "AC-stroom L3"
+      },
+      "ac_phase_l3_power": {
+        "name": "AC-vermogen L3"
+      },
+      "ac_phase_l3_voltage": {
+        "name": "AC-spanning L3"
+      },
+      "ac_power_total": {
+        "name": "AC-vermogen"
+      },
+      "battery_charge_power": {
+        "name": "Acculaadvermogen"
+      },
+      "battery_current": {
+        "name": "Accustroom"
+      },
+      "battery_discharge_power": {
+        "name": "Accuontlaadvermogen"
+      },
+      "battery_energy_charged": {
+        "name": "Geladen in accu"
+      },
+      "battery_energy_discharged": {
+        "name": "Ontladen uit accu"
+      },
+      "battery_port_1_current": {
+        "name": "Accu 1 stroom"
+      },
+      "battery_port_1_power": {
+        "name": "Accu 1 vermogen"
+      },
+      "battery_port_1_soc": {
+        "name": "Accu 1 laadniveau"
+      },
+      "battery_port_1_temperature": {
+        "name": "Accu 1 temperatuur"
+      },
+      "battery_port_1_voltage": {
+        "name": "Accu 1 spanning"
+      },
+      "battery_port_2_current": {
+        "name": "Accu 2 stroom"
+      },
+      "battery_port_2_power": {
+        "name": "Accu 2 vermogen"
+      },
+      "battery_port_2_soc": {
+        "name": "Accu 2 laadniveau"
+      },
+      "battery_port_2_temperature": {
+        "name": "Accu 2 temperatuur"
+      },
+      "battery_port_2_voltage": {
+        "name": "Accu 2 spanning"
+      },
+      "battery_power": {
+        "name": "Accuvermogen"
+      },
+      "battery_soc": {
+        "name": "Acculaadniveau"
+      },
+      "battery_temperature": {
+        "name": "Accutemperatuur"
+      },
+      "battery_voltage": {
+        "name": "Accuspanning"
+      },
+      "control_active_power_limit": {
+        "name": "Vermogenslimiet"
+      },
+      "dc_mppt_1_current": {
+        "name": "PV1-stroom"
+      },
+      "dc_mppt_1_power": {
+        "name": "PV1-vermogen"
+      },
+      "dc_mppt_1_voltage": {
+        "name": "PV1-spanning"
+      },
+      "dc_mppt_2_current": {
+        "name": "PV2-stroom"
+      },
+      "dc_mppt_2_power": {
+        "name": "PV2-vermogen"
+      },
+      "dc_mppt_2_voltage": {
+        "name": "PV2-spanning"
+      },
+      "dc_mppt_3_current": {
+        "name": "PV3-stroom"
+      },
+      "dc_mppt_3_power": {
+        "name": "PV3-vermogen"
+      },
+      "dc_mppt_3_voltage": {
+        "name": "PV3-spanning"
+      },
+      "dc_mppt_4_current": {
+        "name": "PV4-stroom"
+      },
+      "dc_mppt_4_power": {
+        "name": "PV4-vermogen"
+      },
+      "dc_mppt_4_voltage": {
+        "name": "PV4-spanning"
+      },
+      "dc_mppt_5_current": {
+        "name": "PV5-stroom"
+      },
+      "dc_mppt_5_power": {
+        "name": "PV5-vermogen"
+      },
+      "dc_mppt_5_voltage": {
+        "name": "PV5-spanning"
+      },
+      "dc_power_total": {
+        "name": "PV-vermogen"
+      },
+      "energy_today": {
+        "name": "Opbrengst vandaag"
+      },
+      "energy_total": {
+        "name": "Totale opbrengst"
+      },
+      "grid_export_power": {
+        "name": "Terugleververmogen net"
+      },
+      "grid_import_power": {
+        "name": "Afnamevermogen net"
+      },
+      "grid_power": {
+        "name": "Netvermogen"
+      },
+      "inverter_operating_hours": {
+        "name": "Bedrijfsuren"
+      },
+      "inverter_temperature": {
+        "name": "Temperatuur"
+      },
+      "load_power": {
+        "name": "Huisverbruik"
       }
     }
   }

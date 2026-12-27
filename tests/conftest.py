@@ -36,6 +36,7 @@ MEASUREMENTS = {
     "energy.total": reading("Energy Total", 36711.4, "kWh"),
     "battery.soc": reading("Battery SoC", 55, "%"),
     "control.active_power_limit": reading("Power Limit", 100, "%"),
+    "new.channel": reading("New Channel", 7, "W"),
     "inverter.fault": reading("Fault", 0, ""),
 }
 

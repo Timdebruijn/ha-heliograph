@@ -10,6 +10,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import Inverter
+from .const import NAMED_MEASUREMENTS
 from .coordinator import HeliographConfigEntry, HeliographCoordinator
 
 
@@ -44,8 +45,11 @@ class HeliographMeasurementEntity(HeliographEntity):
     ) -> None:
         super().__init__(coordinator, inverter_id, measurement_id)
         self._measurement_id = measurement_id
-        measurement = coordinator.data.inverters[inverter_id].measurements[measurement_id]
-        self._attr_name = measurement.get("display_name") or measurement_id
+        if measurement_id in NAMED_MEASUREMENTS:
+            self._attr_translation_key = measurement_id.replace(".", "_")
+        else:
+            measurement = coordinator.data.inverters[inverter_id].measurements[measurement_id]
+            self._attr_name = measurement.get("display_name") or measurement_id
 
     @property
     def available(self) -> bool:
