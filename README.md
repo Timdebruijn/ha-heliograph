@@ -13,9 +13,10 @@ inverter appears twice.
 
 Requires Home Assistant 2026.10 or newer.
 
-1. In HACS, add `https://github.com/Timdebruijn/ha-heliograph` as a custom repository of type
-   *Integration*, download Heliograph and restart Home Assistant. Without HACS: copy
-   `custom_components/heliograph` to the `custom_components` folder of your configuration.
+1. Add `https://github.com/Timdebruijn/ha-heliograph` as a custom repository of type *Integration*,
+   download Heliograph and restart Home Assistant. Do this in **Settings > Marketplace**, or in HACS
+   on Home Assistant 2026.10. To install by hand instead, copy `custom_components/heliograph` to the
+   `custom_components` folder of your configuration.
 2. Go to **Settings > Devices & services > Add integration** and choose **Heliograph**.
 3. Enter the IP address or hostname of the bridge.
 
