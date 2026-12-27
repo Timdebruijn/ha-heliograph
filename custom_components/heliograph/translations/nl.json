@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Maak verbinding met een Heliograph-bridge in je netwerk.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de bridge, bijvoorbeeld heliograph.local."
+        }
+      },
+      "reconfigure": {
+        "description": "Wijzig het adres van deze bridge.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de bridge, bijvoorbeeld heliograph.local."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De bridge antwoordt niet op dit adres.",
+      "invalid_host": "Dit is geen geldig adres.",
+      "not_heliograph": "Er antwoordt een apparaat op dit adres, maar het is geen Heliograph-bridge."
+    },
+    "abort": {
+      "already_configured": "Deze bridge is al ingesteld.",
+      "reconfigure_successful": "Het adres is gewijzigd.",
+      "wrong_bridge": "Op dit adres antwoordt een andere Heliograph-bridge."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Omvormer online"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Connect to a Heliograph bridge on your network.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the bridge, for example heliograph.local."
+        }
+      },
+      "reconfigure": {
+        "description": "Change the address of this bridge.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the bridge, for example heliograph.local."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The bridge does not answer at this address.",
+      "invalid_host": "This is not a valid address.",
+      "not_heliograph": "A device answers at this address, but it is not a Heliograph bridge."
+    },
+    "abort": {
+      "already_configured": "This bridge is already set up.",
+      "reconfigure_successful": "The address was changed.",
+      "wrong_bridge": "A different Heliograph bridge answers at this address."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Inverter online"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "domain": "heliograph",
+  "name": "Heliograph",
+  "codeowners": ["@Timdebruijn"],
+  "config_flow": true,
+  "documentation": "https://github.com/Timdebruijn/ha-heliograph",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Timdebruijn/ha-heliograph/issues",
+  "version": "0.1.0"
+}
