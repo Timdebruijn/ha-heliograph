@@ -53,10 +53,10 @@ class Bridge:
     def publish(self):
         self._mocker.clear_requests()
         self._mocker.get(f"{BASE}/status", json=self.status)
-        self._mocker.get(f"{BASE}/devices/{INVERTER}", json=self.device)
-        self._mocker.get(
-            f"{BASE}/devices/{INVERTER}/measurements", json={"measurements": self.measurements}
-        )
+        for row in self.status["devices"]:
+            path = f"{BASE}/devices/{row['id']}"
+            self._mocker.get(path, json=self.device | {"id": row["id"]})
+            self._mocker.get(f"{path}/measurements", json={"measurements": self.measurements})
 
 
 @pytest.fixture(autouse=True)
