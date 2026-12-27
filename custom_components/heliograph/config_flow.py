@@ -1,6 +1,7 @@
 """Setup by address."""
 
 import logging
+from ipaddress import IPv6Address, ip_address
 from typing import Any
 
 import voluptuous as vol
@@ -16,10 +17,15 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def _clean_host(value: str) -> str | None:
-    """Accept an address as well as a URL pasted from the browser."""
+    """Return host[:port], also for a URL pasted from the browser."""
     value = value.strip()
     try:
-        return URL(value if "://" in value else f"http://{value}").host
+        if isinstance(ip_address(value), IPv6Address):
+            return f"[{value}]"
+    except ValueError:
+        pass  # Not a bare IP address.
+    try:
+        return URL(value if "://" in value else f"http://{value}").host_port_subcomponent
     except ValueError:
         return None
 

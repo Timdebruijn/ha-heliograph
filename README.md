@@ -11,7 +11,7 @@ inverter appears twice.
 
 ## Installation
 
-Requires Home Assistant 2026.10 or newer.
+Requires Home Assistant 2026.10 or newer. Tested with Heliograph firmware 0.41.
 
 1. Add `https://github.com/Timdebruijn/ha-heliograph` as a custom repository of type *Integration*,
    download Heliograph and restart Home Assistant. Do this in **Settings > Marketplace**, or in HACS

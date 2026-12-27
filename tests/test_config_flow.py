@@ -5,7 +5,7 @@ from homeassistant.const import CONF_HOST
 
 from custom_components.heliograph.const import DOMAIN
 
-from .conftest import BASE, HOST
+from .conftest import BASE, HOST, INVERTER
 
 
 async def submit(hass, host):
@@ -43,6 +43,23 @@ async def test_errors_then_recovers(hass, bridge, aioclient_mock, response, erro
 
 async def test_invalid_host(hass):
     assert (await submit(hass, "http://"))["errors"] == {CONF_HOST: "invalid_host"}
+
+
+@pytest.mark.parametrize(
+    ("typed", "host"),
+    [
+        ("fd00::2", "[fd00::2]"),
+        ("http://[fd00::2]/", "[fd00::2]"),
+        ("heliograph.local:8080", "heliograph.local:8080"),
+    ],
+)
+async def test_ipv6_and_port(hass, bridge, aioclient_mock, typed, host):
+    aioclient_mock.get(f"http://{host}/api/v1/status", json=bridge.status)
+    aioclient_mock.get(f"http://{host}/api/v1/devices/{INVERTER}", json=bridge.device)
+    aioclient_mock.get(
+        f"http://{host}/api/v1/devices/{INVERTER}/measurements", json={"measurements": {}}
+    )
+    assert (await submit(hass, typed))["data"] == {CONF_HOST: host}
 
 
 async def test_same_bridge_twice(hass, bridge, entry):
