@@ -138,12 +138,30 @@ async def test_name_before_the_model_is_known(hass, bridge, entry):
     assert device_of(hass, entry).name == "Acme"
 
 
-async def test_identical_inverters_have_different_names(hass, bridge, entry):
+@pytest.mark.parametrize(
+    ("identity", "name"), [({"model": "X1"}, "X1"), ({"manufacturer": "Acme"}, "Acme")]
+)
+async def test_identical_inverters_have_different_names(hass, bridge, entry, identity, name):
     del bridge.device["label"]
+    bridge.device["identity"] = identity
     bridge.status["devices"].append({"id": "modbus_profile-2", "online": True})
     bridge.publish()
     assert await hass.config_entries.async_setup(entry.entry_id)
-    assert device_of(hass, entry).name == "X1"
+    assert device_of(hass, entry).name == name
+    assert device_of(hass, entry, "modbus_profile-2").name == f"{name} #2"
+
+
+async def test_names_stay_when_the_first_inverter_fails_to_start(hass, bridge, entry):
+    del bridge.device["label"]
+    bridge.status["bridge"] |= {"devices_configured": 2, "devices_started": 2}
+    bridge.status["devices"].append({"id": "modbus_profile-2", "online": True})
+    bridge.publish()
+    assert await hass.config_entries.async_setup(entry.entry_id)
+
+    bridge.status["bridge"]["devices_started"] = 1
+    del bridge.status["devices"][0]
+    bridge.publish()
+    await refresh(hass, entry)
     assert device_of(hass, entry, "modbus_profile-2").name == "X1 #2"
 
 
