@@ -1,12 +1,15 @@
 """Read-only client for the Heliograph REST API."""
 
+import asyncio
 from dataclasses import dataclass
+from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
 from aiohttp import ClientError, ClientSession, ClientTimeout
 
 TIMEOUT = ClientTimeout(total=10)
+RETRY_DELAY = 1
 
 
 class HeliographError(Exception):
@@ -44,8 +47,15 @@ class HeliographClient:
         self._base = f"http://{host}/api/v1"
 
     async def _get(self, path: str) -> dict[str, Any]:
+        url = f"{self._base}/{path}"
         try:
-            async with self._session.get(f"{self._base}/{path}", timeout=TIMEOUT) as response:
+            response = await self._session.get(url, timeout=TIMEOUT)
+            if response.status == HTTPStatus.SERVICE_UNAVAILABLE:
+                # The bridge is short of memory for a moment and expects a second try.
+                response.release()
+                await asyncio.sleep(RETRY_DELAY)
+                response = await self._session.get(url, timeout=TIMEOUT)
+            async with response:
                 response.raise_for_status()
                 body = await response.json(content_type=None)
         except (ClientError, TimeoutError) as err:
