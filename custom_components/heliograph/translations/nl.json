@@ -84,19 +84,19 @@
         "name": "AC-vermogen"
       },
       "battery_charge_power": {
-        "name": "Accu laadvermogen"
+        "name": "Acculaadvermogen"
       },
       "battery_current": {
-        "name": "Accu stroom"
+        "name": "Accustroom"
       },
       "battery_discharge_power": {
-        "name": "Accu ontlaadvermogen"
+        "name": "Accuontlaadvermogen"
       },
       "battery_energy_charged": {
-        "name": "Accu geladen energie"
+        "name": "Geladen in accu"
       },
       "battery_energy_discharged": {
-        "name": "Accu ontladen energie"
+        "name": "Ontladen uit accu"
       },
       "battery_port_1_current": {
         "name": "Accu 1 stroom"
@@ -129,16 +129,16 @@
         "name": "Accu 2 spanning"
       },
       "battery_power": {
-        "name": "Accu vermogen"
+        "name": "Accuvermogen"
       },
       "battery_soc": {
-        "name": "Accu laadniveau"
+        "name": "Acculaadniveau"
       },
       "battery_temperature": {
-        "name": "Accu temperatuur"
+        "name": "Accutemperatuur"
       },
       "battery_voltage": {
-        "name": "Accu spanning"
+        "name": "Accuspanning"
       },
       "control_active_power_limit": {
         "name": "Vermogenslimiet"
